@@ -69,7 +69,7 @@ export const Charts = {
             ...Charts.commonLayout, margin: { l: 0, r: 0, b: 0, t: 0 },
             scene: {
                 camera: { up: { x: 0, y: 1, z: 0 }, eye: { x: 1.5, y: 1.5, z: 1.5 } },
-                xaxis: { title: 'X', color: '#cbd5e1' }, yaxis: { title: 'Y (Height)', color: '#cbd5e1' }, zaxis: { title: 'Z', color: '#cbd5e1' },
+                xaxis: { title: 'X', color: '#cbd5e1' }, yaxis: { title: 'Y (Altura)', color: '#cbd5e1' }, zaxis: { title: 'Z', color: '#cbd5e1' },
                 bgcolor: 'rgba(0,0,0,0)'
             }, showlegend: false
         };
@@ -100,14 +100,14 @@ export const Charts = {
         const isDefenseMode = isTraining && AppState.timeChartMode === 'defense';
 
         if (titleEl) {
-            titleEl.textContent = isDefenseMode ? 'Core Dodge & Defense Events' : 'Time Evolution';
+            titleEl.textContent = isDefenseMode ? 'Esquive de Tronco y Eventos de Defensa' : 'Evolución Temporal';
         }
 
         let traces = [];
-        let yTitle = 'Position (m)';
+        let yTitle = 'Posición (m)';
 
         if (isDefenseMode) {
-            yTitle = 'Dodge Distance (m)';
+            yTitle = 'Distancia de esquive (m)';
             const frames = [];
             const dodgeValues = [];
             const parryFrames = [];
@@ -141,27 +141,27 @@ export const Charts = {
                     y: dodgeValues,
                     type: 'scatter',
                     mode: 'lines',
-                    name: 'Dodge Distance',
+                    name: 'Distancia de esquive',
                     line: { color: '#38bdf8', width: 2 },
-                    hovertemplate: 'Time: %{x}s<br>Dodge: %{y:.4f}m<extra></extra>'
+                    hovertemplate: 'Tiempo: %{x}s<br>Esquive: %{y:.4f}m<extra></extra>'
                 },
                 {
                     x: parryFrames,
                     y: parryValues,
                     type: 'scatter',
                     mode: 'markers',
-                    name: 'Parry (Clash)',
+                    name: 'Parada (Choque)',
                     marker: { size: 9, color: '#22c55e', symbol: 'circle', line: { color: '#ffffff', width: 1.5 } },
-                    hovertemplate: 'PARRY<br>Time: %{x}s<br>Dodge: %{y:.4f}m<extra></extra>'
+                    hovertemplate: 'PARADA<br>Tiempo: %{x}s<br>Esquive: %{y:.4f}m<extra></extra>'
                 },
                 {
                     x: hitFrames,
                     y: hitValues,
                     type: 'scatter',
                     mode: 'markers',
-                    name: 'Hit Received',
+                    name: 'Golpe recibido',
                     marker: { size: 10, color: '#ef4444', symbol: 'x', line: { color: '#ef4444', width: 2.5 } },
-                    hovertemplate: 'HIT RECEIVED<br>Time: %{x}s<br>Dodge: %{y:.4f}m<extra></extra>'
+                    hovertemplate: 'GOLPE RECIBIDO<br>Tiempo: %{x}s<br>Esquive: %{y:.4f}m<extra></extra>'
                 }
             ];
         } else {
@@ -185,7 +185,7 @@ export const Charts = {
             ...Charts.commonLayout,
             margin: { l: 40, r: 15, b: 25, t: 10 },
             legend: { x: 0, y: 1.05, orientation: 'h', font: { size: 9 }, bgcolor: 'rgba(0,0,0,0.5)' },
-            xaxis: { ...Charts.commonLayout.xaxis, title: 'Time (s)' },
+            xaxis: { ...Charts.commonLayout.xaxis, title: 'Tiempo (s)' },
             yaxis: { ...Charts.commonLayout.yaxis, title: yTitle, autorange: true },
             shapes: []
         };
@@ -200,11 +200,11 @@ export const Charts = {
     updatePolar: (prefix) => {
         let axisLabel = '';
         switch (AppState.currentPlane) {
-            case 'xy': axisLabel = 'Z (Roll)'; break;
-            case 'xz': axisLabel = 'Y (Yaw)'; break;
-            case 'yz': axisLabel = 'X (Pitch)'; break;
+            case 'xy': axisLabel = 'Z (Roll / Alabeo)'; break;
+            case 'xz': axisLabel = 'Y (Yaw / Guiñada)'; break;
+            case 'yz': axisLabel = 'X (Pitch / Cabeceo)'; break;
         }
-        document.getElementById('polarTitle').textContent = `Rotational Frequency ${axisLabel}`;
+        document.getElementById('polarTitle').textContent = `Frecuencia Rotacional ${axisLabel}`;
         const slice = AppState.csvData.slice(AppState.cropStartIndex, AppState.cropEndIndex + 1);
 
         const rotations = slice.map(row => {
@@ -245,7 +245,7 @@ export const Charts = {
                     return `${deg}°`;
                 }),
                 datasets: [{
-                    label: 'Frames held', data: histogram, backgroundColor: Config.COLORS.TRAJECTORY, borderColor: 'rgba(6, 182, 212, 1)', borderWidth: 1.5, pointRadius: 0
+                    label: 'Fotogramas', data: histogram, backgroundColor: Config.COLORS.TRAJECTORY, borderColor: 'rgba(6, 182, 212, 1)', borderWidth: 1.5, pointRadius: 0
                 }]
             },
             options: {

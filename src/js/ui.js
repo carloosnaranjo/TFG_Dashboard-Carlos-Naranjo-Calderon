@@ -5,82 +5,82 @@ import { App } from './app.js';
 export const METRIC_BLOCKS = [
     {
         id: 'general',
-        title: 'General Metrics',
+        title: 'Métricas Generales',
         isAvailable: () => true
     },
     {
         id: 'effector',
-        title: () => AppState.currentView === 'head' ? 'Head Metrics' : `${AppState.handLabel.replace(/\b\w/g, c => c.toUpperCase())} Metrics`,
+        title: () => AppState.currentView === 'head' ? 'Métricas de la Cabeza' : `Métricas de la ${AppState.handLabel.replace(/\b\w/g, c => c.toUpperCase())}`,
         isAvailable: () => true
     },
     {
         id: 'game',
-        title: () => AppState.gameMode ? `Game Metrics: ${AppState.gameMode}` : 'Game Metrics',
+        title: () => AppState.gameMode ? `Métricas de Juego: ${AppState.gameMode}` : 'Métricas de Juego',
         isAvailable: () => Boolean(AppState.gameMode)
     }
 ];
 
 export const METRIC_DEFINITIONS = [
-    // --- 1. GENERAL METRICS ---
+    // --- 1. MÉTRICAS GENERALES ---
     {
         id: 'headDisp',
         block: 'general',
-        label: 'Head Disp.',
+        label: 'Despl. Cabeza',
         value: (m) => `${m.headDisp.toFixed(3)}<span class="metric-unit">m</span>`
     },
     {
         id: 'handDisp',
         block: 'general',
-        label: () => `${AppState.handLabel.replace(/\b\w/g, c => c.toUpperCase())} Disp.`,
+        label: () => `Despl. ${AppState.handLabel.replace(/\b\w/g, c => c.toUpperCase())}`,
         value: (m) => `${m.monoHandDist.toFixed(3)}<span class="metric-unit">m</span>`
     },
     {
         id: 'compRatio',
         block: 'general',
-        label: 'Trunk Involvement',
+        label: 'Implicación de Tronco',
         value: (m) => `${m.compRatio.toFixed(1)}<span class="metric-unit">%</span>`
     },
 
-    // --- 2. HEAD / HAND SPECIFIC METRICS ---
+    // --- 2. MÉTRICAS ESPECÍFICAS DE CABEZA / MANO ---
     {
         id: 'volume',
         block: 'effector',
-        label: 'ROM Volume',
+        label: 'Volumen ROM',
         value: (m) => `${m.volume.toFixed(5)}<span class="metric-unit">m³</span>`,
         targets: ['head', 'hand']
     },
     {
         id: 'xRange',
         block: 'effector',
-        label: 'Range X',
+        label: 'Rango X',
         value: (m) => `${m.xRange.toFixed(3)}<span class="metric-unit">m</span>`,
         targets: ['head', 'hand']
     },
     {
         id: 'yRange',
         block: 'effector',
-        label: 'Range Y',
+        label: 'Rango Y',
         value: (m) => `${m.yRange.toFixed(3)}<span class="metric-unit">m</span>`,
         targets: ['head', 'hand']
     },
     {
         id: 'zRange',
         block: 'effector',
-        label: 'Range Z',
+        label: 'Rango Z',
         value: (m) => `${m.zRange.toFixed(3)}<span class="metric-unit">m</span>`,
         targets: ['head', 'hand']
     },
     {
         id: 'avgVelocity',
         block: 'effector',
-        label: 'Avg Velocity',
+        label: 'Velocidad Media',
         value: (m) => `${m.avgVelocity.toFixed(3)}<span class="metric-unit">m/s</span>`,
         targets: ['head', 'hand']
     },
     {
         id: 'tortuosity',
         block: 'effector',
-        label: 'Tortuosity',
+        label: 'Tortuosidad',
         value: (m) => m.tortuosity.toFixed(2),
         targets: ['hand'],
         visible: (m) => m.tortuosity !== null && m.tortuosity !== undefined
@@ -88,53 +88,53 @@ export const METRIC_DEFINITIONS = [
     {
         id: 'velPeaks',
         block: 'effector',
-        label: 'Velocity Peaks',
+        label: 'Picos de Velocidad',
         value: (m) => `${m.velPeaks}`,
         targets: ['head', 'hand']
     },
 
-    // --- 3. GAME SPECIFIC METRICS ---
+    // --- 3. MÉTRICAS ESPECÍFICAS DE JUEGO ---
     // Balloons
     {
         id: 'balloonsReal',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Real spawned balloons',
+        label: 'Globos generados reales',
         value: (m) => m.balloonsReal !== undefined ? `${m.balloonsReal}` : (m.balloonsTotal !== undefined ? `${m.balloonsTotal}` : '-')
     },
     {
         id: 'balloonsValid',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Valid spawned balloons',
+        label: 'Globos generados válidos',
         value: (m) => m.balloonsValid !== undefined ? `${m.balloonsValid}` : '-'
     },
     {
         id: 'balloonsHit',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Hits',
+        label: 'Aciertos',
         value: (m) => m.balloonsHit !== undefined ? `${m.balloonsHit}` : '-'
     },
     {
         id: 'balloonsMissed',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Misses',
+        label: 'Fallos',
         value: (m) => m.balloonsMissed !== undefined ? `${m.balloonsMissed}` : '-'
     },
     {
         id: 'balloonsHitRate',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Hit rate',
+        label: 'Tasa de acierto',
         value: (m) => m.balloonsHitRate !== undefined ? `${m.balloonsHitRate.toFixed(1)}<span class="metric-unit">%</span>` : '-'
     },
     {
         id: 'balloonsAvgReload',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Average reload time',
+        label: 'Tiempo medio de recarga',
         value: (m) => (m.balloonsAvgReload !== null && m.balloonsAvgReload !== undefined)
             ? `${m.balloonsAvgReload.toFixed(3)}<span class="metric-unit">s</span>`
             : '-'
@@ -143,7 +143,7 @@ export const METRIC_DEFINITIONS = [
         id: 'balloonsMedianReload',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Median reload time',
+        label: 'Mediana de recarga',
         value: (m) => (m.balloonsMedianReload !== null && m.balloonsMedianReload !== undefined)
             ? `${m.balloonsMedianReload.toFixed(3)}<span class="metric-unit">s</span>`
             : '-'
@@ -152,7 +152,7 @@ export const METRIC_DEFINITIONS = [
         id: 'balloonsStdReload',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Reload standard deviation',
+        label: 'Desv. estándar de recarga',
         value: (m) => (m.balloonsStdReload !== null && m.balloonsStdReload !== undefined)
             ? `±${m.balloonsStdReload.toFixed(3)}<span class="metric-unit">s</span>`
             : '-'
@@ -161,10 +161,10 @@ export const METRIC_DEFINITIONS = [
         id: 'balloonsObjective',
         block: 'game',
         gameModes: ['Balloons'],
-        label: 'Goal',
+        label: 'Objetivo',
         value: (m) => m.balloonsObjective
-            ? `<span style="color: var(--accent-color);">Reached</span>`
-            : `<span style="color: #f87171;">Not reached</span>`
+            ? `<span style="color: var(--accent-color);">Alcanzado</span>`
+            : `<span style="color: #f87171;">No alcanzado</span>`
     },
 
     // Rings
@@ -172,42 +172,42 @@ export const METRIC_DEFINITIONS = [
         id: 'ringsReal',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Real spawned rings',
+        label: 'Aros generados reales',
         value: (m) => m.ringsReal !== undefined ? `${m.ringsReal}` : '-'
     },
     {
         id: 'ringsValid',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Valid spawned rings',
+        label: 'Aros generados válidos',
         value: (m) => m.ringsValid !== undefined ? `${m.ringsValid}` : '-'
     },
     {
         id: 'ringsHit',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Hits',
+        label: 'Aciertos',
         value: (m) => m.ringsHit !== undefined ? `${m.ringsHit}` : '-'
     },
     {
         id: 'ringsMissed',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Misses',
+        label: 'Fallos',
         value: (m) => m.ringsMissed !== undefined ? `${m.ringsMissed}` : '-'
     },
     {
         id: 'ringsHitRate',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Hit rate',
+        label: 'Tasa de acierto',
         value: (m) => m.ringsHitRate !== undefined ? `${m.ringsHitRate.toFixed(1)}<span class="metric-unit">%</span>` : '-'
     },
     {
         id: 'ringsAvgOffset',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Average impact offset',
+        label: 'Offset medio de impacto',
         value: (m) => (m.ringsAvgOffset !== null && m.ringsAvgOffset !== undefined)
             ? `${m.ringsAvgOffset.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -216,7 +216,7 @@ export const METRIC_DEFINITIONS = [
         id: 'ringsMedianOffset',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Median impact offset',
+        label: 'Mediana de offset',
         value: (m) => (m.ringsMedianOffset !== null && m.ringsMedianOffset !== undefined)
             ? `${m.ringsMedianOffset.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -225,7 +225,7 @@ export const METRIC_DEFINITIONS = [
         id: 'ringsStdOffset',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Offset standard deviation',
+        label: 'Desv. estándar de offset',
         value: (m) => (m.ringsStdOffset !== null && m.ringsStdOffset !== undefined)
             ? `±${m.ringsStdOffset.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -234,10 +234,10 @@ export const METRIC_DEFINITIONS = [
         id: 'ringsObjective',
         block: 'game',
         gameModes: ['Rings'],
-        label: 'Goal',
+        label: 'Objetivo',
         value: (m) => m.ringsObjective
-            ? `<span style="color: var(--accent-color);">Reached</span>`
-            : `<span style="color: #f87171;">Not reached</span>`
+            ? `<span style="color: var(--accent-color);">Alcanzado</span>`
+            : `<span style="color: #f87171;">No alcanzado</span>`
     },
 
     // RingCatch
@@ -245,42 +245,42 @@ export const METRIC_DEFINITIONS = [
         id: 'rcReal',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Real spawned rings',
+        label: 'Aros generados reales',
         value: (m) => m.rcReal !== undefined ? `${m.rcReal}` : '-'
     },
     {
         id: 'rcValid',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Valid spawned rings',
+        label: 'Aros generados válidos',
         value: (m) => m.rcValid !== undefined ? `${m.rcValid}` : '-'
     },
     {
         id: 'rcHit',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Hits',
+        label: 'Aciertos',
         value: (m) => m.rcHit !== undefined ? `${m.rcHit}` : '-'
     },
     {
         id: 'rcMissed',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Misses',
+        label: 'Fallos',
         value: (m) => m.rcMissed !== undefined ? `${m.rcMissed}` : '-'
     },
     {
         id: 'rcHitRate',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Hit rate',
+        label: 'Tasa de acierto',
         value: (m) => m.rcHitRate !== undefined ? `${m.rcHitRate.toFixed(1)}<span class="metric-unit">%</span>` : '-'
     },
     {
         id: 'rcAvgDistance',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Average catch distance',
+        label: 'Distancia media de captura',
         value: (m) => (m.rcAvgDistance !== null && m.rcAvgDistance !== undefined)
             ? `${m.rcAvgDistance.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -289,7 +289,7 @@ export const METRIC_DEFINITIONS = [
         id: 'rcMedianDistance',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Median catch distance',
+        label: 'Mediana de distancia',
         value: (m) => (m.rcMedianDistance !== null && m.rcMedianDistance !== undefined)
             ? `${m.rcMedianDistance.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -298,7 +298,7 @@ export const METRIC_DEFINITIONS = [
         id: 'rcStdDistance',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Catch distance std dev',
+        label: 'Desv. estándar de distancia',
         value: (m) => (m.rcStdDistance !== null && m.rcStdDistance !== undefined)
             ? `±${m.rcStdDistance.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -307,7 +307,7 @@ export const METRIC_DEFINITIONS = [
         id: 'rcAvgHeight',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Average catch height',
+        label: 'Altura media de captura',
         value: (m) => (m.rcAvgHeight !== null && m.rcAvgHeight !== undefined)
             ? `${m.rcAvgHeight.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -316,7 +316,7 @@ export const METRIC_DEFINITIONS = [
         id: 'rcMedianHeight',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Median catch height',
+        label: 'Mediana de altura',
         value: (m) => (m.rcMedianHeight !== null && m.rcMedianHeight !== undefined)
             ? `${m.rcMedianHeight.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -325,10 +325,10 @@ export const METRIC_DEFINITIONS = [
         id: 'rcObjective',
         block: 'game',
         gameModes: ['RingCatch'],
-        label: 'Goal',
+        label: 'Objetivo',
         value: (m) => m.rcObjective
-            ? `<span style="color: var(--accent-color);">Reached</span>`
-            : `<span style="color: #f87171;">Not reached</span>`
+            ? `<span style="color: var(--accent-color);">Alcanzado</span>`
+            : `<span style="color: #f87171;">No alcanzado</span>`
     },
 
     // Training
@@ -336,28 +336,28 @@ export const METRIC_DEFINITIONS = [
         id: 'trainingParries',
         block: 'game',
         gameModes: ['Training'],
-        label: 'Total Parries',
+        label: 'Paradas totales',
         value: (m) => m.trainingParries !== undefined ? `${m.trainingParries}` : '-'
     },
     {
         id: 'trainingHitsReceived',
         block: 'game',
         gameModes: ['Training'],
-        label: 'Hits Received',
+        label: 'Golpes recibidos',
         value: (m) => m.trainingHitsReceived !== undefined ? `${m.trainingHitsReceived}` : '-'
     },
     {
         id: 'trainingDefenseRatio',
         block: 'game',
         gameModes: ['Training'],
-        label: 'Defense Ratio',
+        label: 'Ratio de defensa',
         value: (m) => m.trainingDefenseRatio !== undefined ? `${m.trainingDefenseRatio.toFixed(1)}<span class="metric-unit">%</span>` : '-'
     },
     {
         id: 'trainingMaxDodge',
         block: 'game',
         gameModes: ['Training'],
-        label: 'Peak Trunk Dodge',
+        label: 'Pico máximo de esquive',
         value: (m) => (m.trainingMaxDodge !== null && m.trainingMaxDodge !== undefined)
             ? `${m.trainingMaxDodge.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -366,7 +366,7 @@ export const METRIC_DEFINITIONS = [
         id: 'trainingAvgDodge',
         block: 'game',
         gameModes: ['Training'],
-        label: 'Avg Trunk Dodge',
+        label: 'Esquive medio de tronco',
         value: (m) => (m.trainingAvgDodge !== null && m.trainingAvgDodge !== undefined)
             ? `${m.trainingAvgDodge.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -375,7 +375,7 @@ export const METRIC_DEFINITIONS = [
         id: 'trainingMedianDodge',
         block: 'game',
         gameModes: ['Training'],
-        label: 'Median Trunk Dodge',
+        label: 'Mediana de esquive',
         value: (m) => (m.trainingMedianDodge !== null && m.trainingMedianDodge !== undefined)
             ? `${m.trainingMedianDodge.toFixed(4)}<span class="metric-unit">m</span>`
             : '-'
@@ -441,7 +441,7 @@ export const UI = {
 
     setupSidebar: () => {
         UI.els.sidebar.innerHTML = '';
-        UI.createNavBtn('Head', 'head', true);
+        UI.createNavBtn('Cabeza', 'head', true);
         const handName = AppState.handLabel.replace(/\b\w/g, c => c.toUpperCase());
         UI.createNavBtn(handName, 'hand', false);
         if (UI.els.refHandRow) UI.els.refHandRow.style.display = 'none';
@@ -492,9 +492,17 @@ export const UI = {
         const badge = document.getElementById('fileInfoBadge');
         if (!badge) return;
         badge.style.display = 'flex';
-        document.getElementById('badgeSubject').textContent = `Subject: ${AppState.subjectId}`;
+        document.getElementById('badgeSubject').textContent = `Sujeto: ${AppState.subjectId}`;
         document.getElementById('badgeGameMode').textContent = AppState.gameMode || '';
-        document.getElementById('badgeDifficulty').textContent = AppState.difficulty || '';
+        const diffMap = {
+            'Easy': 'Fácil',
+            'Medium': 'Media',
+            'High': 'Alta',
+            'Normal': 'Normal',
+            'Hard': 'Difícil'
+        };
+        const diffES = (AppState.difficulty && diffMap[AppState.difficulty]) ? diffMap[AppState.difficulty] : (AppState.difficulty || '');
+        document.getElementById('badgeDifficulty').textContent = diffES;
         document.getElementById('badgeHand').textContent = (AppState.handLabel || '').toUpperCase();
     },
 
@@ -529,14 +537,14 @@ export const UI = {
                 return `<div class="metric-card"><div class="metric-label">${label}</div><div class="metric-value">${val}</div></div>`;
             }).join('');
         } else if (currentBlock.id === 'game') {
-            const modeName = AppState.gameMode || 'Game';
+            const modeName = AppState.gameMode || 'Juego';
             const diffText = AppState.difficulty ? ` (${AppState.difficulty})` : '';
             cardsHTML = `
                 <div class="metric-card" style="grid-column: span 2; text-align: center; padding: 0.8rem 0.4rem;">
-                    <div class="metric-label">Detected Mode</div>
+                    <div class="metric-label">Modo detectado</div>
                     <div class="metric-value" style="color: var(--accent-color); font-size: 0.95rem;">${modeName}${diffText}</div>
                     <div class="metric-unit" style="margin-top: 4px; color: var(--text-muted); font-size: 0.7rem;">
-                        No specific metrics configured yet
+                        Sin métricas específicas configuradas
                     </div>
                 </div>
             `;
@@ -544,7 +552,7 @@ export const UI = {
             cardsHTML = `
                 <div class="metric-card" style="grid-column: span 2; text-align: center; padding: 0.8rem 0.4rem;">
                     <div class="metric-label">${blockTitle}</div>
-                    <div class="metric-value" style="color: var(--text-muted); font-size: 0.8rem;">No metrics available</div>
+                    <div class="metric-value" style="color: var(--text-muted); font-size: 0.8rem;">No hay métricas disponibles</div>
                 </div>
             `;
         }
@@ -558,14 +566,14 @@ export const UI = {
 
         UI.els.metricsContainer.innerHTML = `
             <div class="metrics-slider-header">
-                <button class="metrics-slider-nav-btn" onclick="UI.prevMetricsSlide()" title="Previous">
+                <button class="metrics-slider-nav-btn" onclick="UI.prevMetricsSlide()" title="Anterior">
                     <i class="fas fa-chevron-left"></i>
                 </button>
                 <div class="metrics-slider-title-wrapper">
                     <span class="metrics-slider-title">${blockTitle}</span>
                     <span class="metrics-slider-counter">${AppState.currentMetricsSlide + 1}/${availableBlocks.length}</span>
                 </div>
-                <button class="metrics-slider-nav-btn" onclick="UI.nextMetricsSlide()" title="Next">
+                <button class="metrics-slider-nav-btn" onclick="UI.nextMetricsSlide()" title="Siguiente">
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
@@ -636,8 +644,8 @@ export const UI = {
     },
 
     updateTitles: (viewName) => {
-        document.getElementById('positionTitle').textContent = `Position (${viewName})`;
-        document.getElementById('rotationTitle').textContent = `Rotation (${viewName})`;
+        document.getElementById('positionTitle').textContent = `Posición (${viewName})`;
+        document.getElementById('rotationTitle').textContent = `Rotación (${viewName})`;
     },
 
     openModal: () => UI.els.metricsModal.style.display = 'block',

@@ -15,7 +15,7 @@ export const App = {
     },
 
     handleFile: (file) => {
-        if (!file.name.endsWith('.csv')) { alert('CSV required'); return; }
+        if (!file.name.endsWith('.csv')) { alert('Se requiere un archivo CSV'); return; }
         AppState.currentMetricsSlide = 0;
         App.parseFileName(file.name);
         AppState.timeChartMode = AppState.gameMode === 'Training' ? 'defense' : 'xyz';
@@ -132,7 +132,7 @@ export const App = {
         AppState.gameMode = knownModes[rawMode] || (parts[2] ? parts[2].charAt(0).toUpperCase() + parts[2].slice(1) : null);
         AppState.difficulty = parts[3] ? parts[3].charAt(0).toUpperCase() + parts[3].slice(1).toLowerCase() : null;
         AppState.activeHand = side === 'left' ? 'LeftHand' : 'RightHand';
-        AppState.handLabel = side === 'left' ? 'left hand' : 'right hand';
+        AppState.handLabel = side === 'left' ? 'mano izquierda' : 'mano derecha';
     },
 
     detectHand: (fileName) => {
@@ -140,7 +140,7 @@ export const App = {
     },
 
     getTitle: (view) => {
-        return view === 'head' ? 'Head' : AppState.handLabel;
+        return view === 'head' ? 'Cabeza' : (AppState.handLabel.charAt(0).toUpperCase() + AppState.handLabel.slice(1));
     },
 
     updateView: () => {

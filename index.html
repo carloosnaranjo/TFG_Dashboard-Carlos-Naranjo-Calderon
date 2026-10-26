@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -26,7 +26,7 @@
         <div class="header">
             <div>
                 <h1>Rehab Immersive</h1>
-                <h2>Upper Limb Rehabilitation</h2>
+                <h2>Rehabilitación de Miembro Superior</h2>
             </div>
             <div id="fileInfoBadge" class="file-info-badge" style="display: none;">
                 <span id="badgeSubject" class="badge-tag subject"></span>
@@ -38,7 +38,7 @@
 
         <div class="upload-section" id="uploadSection">
             <div class="upload-icon">📊</div>
-            <div class="upload-text" id="uploadText">Drop your Fencing CSV</div>
+            <div class="upload-text" id="uploadText">Arrastra tu archivo CSV de esgrima aquí o haz clic para subirlo</div>
             <input type="file" id="fileInput" accept=".csv">
         </div>
 
@@ -63,7 +63,7 @@
 
                         <div class="roi-container">
                             <div class="roi-row">
-                                <span class="roi-label">START</span>
+                                <span class="roi-label">INICIO</span>
                                 <div class="roi-slider-wrapper">
                                     <input type="range" id="cropStartSlider" class="roi-slider" min="0" value="0"
                                         oninput="App.updateCrop('start')">
@@ -71,7 +71,7 @@
                                 <span class="roi-val" id="cropStartVal">-</span>
                             </div>
                             <div class="roi-row">
-                                <span class="roi-label">END</span>
+                                <span class="roi-label">FIN</span>
                                 <div class="roi-slider-wrapper">
                                     <input type="range" id="cropEndSlider" class="roi-slider" min="0" value="100"
                                         oninput="App.updateCrop('end')">
@@ -81,27 +81,27 @@
                         </div>
 
                         <div class="ref-hand-row" id="refHandRow">
-                            <span class="roi-label" style="width:auto">INVOLVEMENT REF.:</span>
+                            <span class="roi-label" style="width:auto">REF. DE IMPLICACIÓN:</span>
                             <div class="ref-hand-selector">
                                 <label class="ref-label">
                                     <input type="radio" name="refHand" value="left" onchange="App.updateRefHand()">
-                                    <span>Left</span>
+                                    <span>Izquierda</span>
                                 </label>
                                 <label class="ref-label">
                                     <input type="radio" name="refHand" value="right" checked
                                         onchange="App.updateRefHand()">
-                                    <span>Right</span>
+                                    <span>Derecha</span>
                                 </label>
                             </div>
                         </div>
                     </div>
 
-                    <h3 class="panel-title" id="positionTitle">Position</h3>
+                    <h3 class="panel-title" id="positionTitle">Posición</h3>
                     <div class="table-wrapper" id="posTableWrapper">
                         <table id="positionTable">
                             <thead>
                                 <tr>
-                                    <th>Frame</th>
+                                    <th>Fotograma</th>
                                     <th>X</th>
                                     <th>Y</th>
                                     <th>Z</th>
@@ -111,12 +111,12 @@
                         </table>
                     </div>
 
-                    <h3 class="panel-title" id="rotationTitle">Rotation</h3>
+                    <h3 class="panel-title" id="rotationTitle">Rotación</h3>
                     <div class="table-wrapper" id="rotTableWrapper">
                         <table id="rotationTable">
                             <thead>
                                 <tr>
-                                    <th>Frame</th>
+                                    <th>Fotograma</th>
                                     <th>X</th>
                                     <th>Y</th>
                                     <th>Z</th>
@@ -129,7 +129,7 @@
                     <div class="metrics-slider" id="metricsContainer"></div>
 
                     <button class="btn-description" onclick="UI.openModal()">
-                        <i class="fas fa-info-circle"></i> Metrics Description
+                        <i class="fas fa-info-circle"></i> Descripción de Métricas
                     </button>
                 </div>
             </div>
@@ -138,15 +138,15 @@
                 <div class="viz-layout">
                     <div class="viz-top">
                         <div class="controls-row">
-                            <button class="plane-button active" data-plane="xy" onclick="Charts.changePlane('xy')">XY
-                                Plane</button>
-                            <button class="plane-button" data-plane="xz" onclick="Charts.changePlane('xz')">XZ
-                                Plane</button>
-                            <button class="plane-button" data-plane="yz" onclick="Charts.changePlane('yz')">YZ
-                                Plane</button>
+                            <button class="plane-button active" data-plane="xy" onclick="Charts.changePlane('xy')">Plano
+                                XY</button>
+                            <button class="plane-button" data-plane="xz" onclick="Charts.changePlane('xz')">Plano
+                                XZ</button>
+                            <button class="plane-button" data-plane="yz" onclick="Charts.changePlane('yz')">Plano
+                                YZ</button>
                             <div style="width: 1px; background: rgba(255,255,255,0.2); margin: 0 10px;"></div>
-                            <button class="plane-button" id="view3DBtn" onclick="Charts.toggle3DView()">3D
-                                View</button>
+                            <button class="plane-button" id="view3DBtn" onclick="Charts.toggle3DView()">Vista
+                                3D</button>
                         </div>
                         <div id="scatterChart"></div>
                         <div id="view3DContainer" style="display: none;"></div>
@@ -155,7 +155,7 @@
                         <div class="sub-chart">
                             <div
                                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 8px;">
-                                <h3 class="panel-title" id="timeEvolutionTitle" style="margin-bottom: 0;">Time Evolution
+                                <h3 class="panel-title" id="timeEvolutionTitle" style="margin-bottom: 0;">Evolución Temporal
                                 </h3>
                                 <div id="timeChartModeControls" style="display: none; gap: 6px;">
                                     <button class="plane-button active" id="btnChartXYZ"
@@ -163,7 +163,7 @@
                                         style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">XYZ</button>
                                     <button class="plane-button" id="btnChartTraining"
                                         onclick="Charts.setTimeChartMode('defense')"
-                                        style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">Dodge & Defense</button>
+                                        style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">Esquive y Defensa</button>
                                 </div>
                             </div>
                             <div id="position2DChart"></div>
@@ -171,9 +171,9 @@
                         <div class="sub-chart">
                             <div
                                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 8px;">
-                                <h3 class="panel-title" id="polarTitle" style="margin-bottom: 0;">Polar Space (XY)</h3>
+                                <h3 class="panel-title" id="polarTitle" style="margin-bottom: 0;">Espacio Polar (XY)</h3>
                                 <i class="fas fa-info-circle polar-info-icon" onclick="UI.openRotModal()"
-                                    title="Rotation Info (Roll, Yaw, Pitch)"></i>
+                                    title="Información de rotación (Roll, Yaw, Pitch)"></i>
                             </div>
                             <div
                                 style="flex:1; position: relative; display: flex; justify-content: center; align-items: center; min-height: 0;">
@@ -189,167 +189,166 @@
     <div id="metricsModal" class="modal">
         <div class="modal-content">
             <span class="close-modal" onclick="UI.closeModal()">&times;</span>
-            <h2>Metrics Glossary</h2>
+            <h2>Glosario de Métricas</h2>
 
-            <h4>ROM Volume (m³)</h4>
-            <p>Total 3D space occupied by the movement (Bounding Box).</p>
+            <h4>Volumen ROM (m³)</h4>
+            <p>Espacio 3D total ocupado por el movimiento (Bounding Box).</p>
 
-            <h4>Range of Motion (X, Y, Z)</h4>
-            <p>Maximum amplitude reached in each anatomical axis.</p>
+            <h4>Rango de Movimiento (X, Y, Z)</h4>
+            <p>Amplitud máxima alcanzada en cada eje anatómico.</p>
 
-            <h4>Average Velocity (m/s)</h4>
-            <p>Average speed of the end effector (hand or head) during the task.</p>
+            <h4>Velocidad Media (m/s)</h4>
+            <p>Velocidad media del efector final (mano o cabeza) durante la tarea.</p>
 
-            <h4>Tortuosity Index (Local Median)</h4>
-            <p>Median ratio between path length and straight-line distance, calculated in sliding 0.5 s windows.
-                Windows where the effector moves less than 2 cm are ignored, so rest periods do not affect the
-                result. This metric is <strong>independent of task duration and recording frequency</strong>.</p>
+            <h4>Índice de Tortuosidad (Mediana Local)</h4>
+            <p>Ratio mediano entre la longitud de la trayectoria y la distancia en línea recta, calculado en ventanas deslizantes de 0.5 s.
+                Las ventanas donde el efector se desplaza menos de 2 cm se ignoran, evitando que los periodos de reposo alteren el
+                resultado. Esta métrica es <strong>independiente de la duración de la tarea y de la frecuencia de muestreo</strong>.</p>
             <ul>
-                <li><strong>1.00 - 1.05:</strong> Robotic/perfect movement.</li>
-                <li><strong>1.05 - 1.30:</strong> Healthy human range.</li>
-                <li><strong>> 1.35:</strong> Indicates tremor, ataxia, or motor inefficiency.</li>
+                <li><strong>1.00 - 1.05:</strong> Movimiento robótico / ideal.</li>
+                <li><strong>1.05 - 1.30:</strong> Rango humano fisiológico normal.</li>
+                <li><strong>&gt; 1.35:</strong> Indica temblor, ataxia o ineficiencia motora.</li>
             </ul>
 
-            <h4>Head Displacement (m)</h4>
-            <p>Total distance traveled by the head.</p>
+            <h4>Desplazamiento de Cabeza (m)</h4>
+            <p>Distancia total recorrida por la cabeza.</p>
 
-            <h4>Hand Displacement (m)</h4>
-            <p>Total distance traveled by the hand.</p>
+            <h4>Desplazamiento de Mano (m)</h4>
+            <p>Distancia total recorrida por la mano.</p>
 
-            <h4>Trunk Involvement (%)</h4>
-            <p>Percentage of movement contributed by the trunk/head relative to the reference hand along the forward
-                axis (Z): <code>(Range Z Head / Range Z Hand) * 100</code>.</p>
-            <p><strong>Baseline expectations by minigame:</strong></p>
+            <h4>Implicación de Tronco (%)</h4>
+            <p>Porcentaje de movimiento aportado por el tronco/cabeza respecto a la mano de referencia en el eje frontal de avance (Z):
+                <code>(Rango Z Cabeza / Rango Z Mano) * 100</code>.</p>
+            <p><strong>Rangos fisiológicos esperados por minijuego:</strong></p>
             <ul>
-                <li><strong>Defensive Guard (Training, ~15% - 30%):</strong> Actions rely primarily on blade parries
-                    from guard with minimal forward trunk displacement.</li>
-                <li><strong>Frontal Target Reach (Balloons &amp; Rings, ~30% - 50%):</strong> Standard reach combining
-                    full arm extension with moderate, natural trunk flexion.</li>
-                <li><strong>Dynamic Parabolic Interception (RingCatch, ~50% - 65%):</strong> Higher core engagement
-                    required to coordinate sword-tip position with descending ring arcs.</li>
-                <li><strong>Pathological Trunk Substitution (&gt; 80% - 90% across tasks):</strong> Excessive trunk
-                    compensation where the patient leans the whole body forward to substitute for reduced elbow
-                    extension, shoulder flexion, or spasticity.</li>
+                <li><strong>Guardia Defensiva (Training, ~15% - 30%):</strong> Las acciones dependen principalmente de paradas con la hoja
+                    desde posición de guardia con mínimo desplazamiento anterior de tronco.</li>
+                <li><strong>Alcance de Objetivos Frontales (Balloons y Rings, ~30% - 50%):</strong> Alcance estándar que combina
+                    extensión completa del brazo con flexión moderada y natural de tronco.</li>
+                <li><strong>Intercepción Parabólica Dinámica (RingCatch, ~50% - 65%):</strong> Mayor implicación del core necesaria
+                    para coordinar la posición de la punta de la espada con los arcos descendentes de los aros.</li>
+                <li><strong>Sustitución Patológica de Tronco (&gt; 80% - 90% en cualquier tarea):</strong> Compensación excesiva de tronco
+                    donde el paciente inclina todo el torso hacia delante para suplir un déficit de extensión de codo, flexión de hombro o espasticidad.</li>
             </ul>
 
-            <h4>Velocity Peaks (NVP)</h4>
-            <p>Number of times the velocity increases and then decreases. Measures smoothness.</p>
+            <h4>Picos de Velocidad (NVP)</h4>
+            <p>Número de veces que la velocidad aumenta y disminuye. Evalúa la fluidez y suavidad del movimiento.</p>
 
-            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Balloons Minigame</h3>
-            <h4>Real vs. Valid Spawned Balloons</h4>
-            <p><strong>Real spawned balloons:</strong> Total balloons instantiated during the minigame.</p>
-            <p><strong>Valid spawned balloons:</strong> Balloons that reached a resolution (Hits + Misses), excluding
-                unresolved balloons still active when time ran out.</p>
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Minijuego Balloons</h3>
+            <h4>Globos Reales vs. Válidos Generados</h4>
+            <p><strong>Globos reales generados:</strong> Total de globos instanciados durante el minijuego.</p>
+            <p><strong>Globos válidos generados:</strong> Globos que alcanzaron una resolución (Aciertos + Fallos), excluyendo
+                globos aún activos sin resolver cuando finalizó el tiempo.</p>
 
-            <h4>Hits & Misses</h4>
-            <p><strong>Hits:</strong> Balloons successfully popped with the sword. <strong>Misses:</strong> Balloons
-                that escaped overhead without being hit.</p>
+            <h4>Aciertos y Fallos</h4>
+            <p><strong>Aciertos:</strong> Globos pinchados con éxito con la espada. <strong>Fallos:</strong> Globos
+                que escaparon por arriba sin ser impactados.</p>
 
-            <h4>Hit Rate (%)</h4>
-            <p>Accuracy percentage: (Hits / Valid Spawned Balloons) * 100.</p>
+            <h4>Tasa de Acierto (%)</h4>
+            <p>Porcentaje de precisión: (Aciertos / Globos Válidos Generados) * 100.</p>
 
-            <h4>Time to Reload</h4>
-            <p>Time in seconds from popping a balloon until the hand returns to guard/chest position (&le; 0.40 m from
-                head). Calculates mean, median, and standard deviation.</p>
+            <h4>Tiempo de Recarga</h4>
+            <p>Tiempo en segundos desde que se pincha un globo hasta que la mano regresa a la posición de guardia/pecho (&le; 0.40 m de la
+                cabeza). Calcula media, mediana y desviación estándar.</p>
 
-            <h4>Goal</h4>
-            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 20, High:
+            <h4>Objetivo</h4>
+            <p>Indica si se alcanzó el objetivo de puntuación establecido para la dificultad seleccionada (Fácil: 10, Media: 20, Alta:
                 40).</p>
 
-            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Rings Minigame</h3>
-            <h4>Real vs. Valid Spawned Rings</h4>
-            <p><strong>Real spawned rings:</strong> Total rings instantiated during the minigame.</p>
-            <p><strong>Valid spawned rings:</strong> Rings that reached a resolution (Hits + Misses), excluding rings in
-                flight when session time ended.</p>
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Minijuego Rings</h3>
+            <h4>Aros Reales vs. Válidos Generados</h4>
+            <p><strong>Aros reales generados:</strong> Total de aros instanciados durante el minijuego.</p>
+            <p><strong>Aros válidos generados:</strong> Aros que alcanzaron una resolución (Aciertos + Fallos), excluyendo aros en
+                vuelo cuando terminó el tiempo de sesión.</p>
 
-            <h4>Hits & Misses</h4>
-            <p><strong>Hits:</strong> Rings successfully cut with the tip of the sword. <strong>Misses:</strong> Rings
-                that passed behind the player (z &lt; -2.0 m) without being cut.</p>
+            <h4>Aciertos y Fallos</h4>
+            <p><strong>Aciertos:</strong> Aros cortados con éxito con la punta de la espada. <strong>Fallos:</strong> Aros
+                que sobrepasaron al jugador por detrás (z &lt; -2.0 m) sin ser cortados.</p>
 
-            <h4>Hit Rate (%)</h4>
-            <p>Accuracy percentage: (Hits / Valid Spawned Rings) * 100.</p>
+            <h4>Tasa de Acierto (%)</h4>
+            <p>Porcentaje de precisión: (Aciertos / Aros Válidos Generados) * 100.</p>
 
-            <h4>Impact Offset (Precision)</h4>
-            <p>Radial error in meters (Euclidean distance between sword tip and exact ring center at the moment of
-                impact). Calculates mean, median, and standard deviation for cut rings.</p>
+            <h4>Offset de Impacto (Precisión)</h4>
+            <p>Error radial en metros (distancia euclídea entre la punta de la espada y el centro exacto del aro en el momento del
+                impacto). Calcula media, mediana y desviación estándar para los aros cortados.</p>
 
-            <h4>Goal</h4>
-            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 15, High:
+            <h4>Objetivo</h4>
+            <p>Indica si se alcanzó el objetivo de puntuación establecido para la dificultad seleccionada (Fácil: 10, Media: 15, Alta:
                 20).</p>
 
-            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">RingCatch Minigame</h3>
-            <h4>Real vs. Valid Spawned Rings</h4>
-            <p><strong>Real spawned rings:</strong> Total rings tossed by the spawner during the session.</p>
-            <p><strong>Valid spawned rings:</strong> Rings that reached a resolution (Hits + Misses), excluding rings in
-                the air when session time ended.</p>
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Minijuego RingCatch</h3>
+            <h4>Aros Reales vs. Válidos Lanzados</h4>
+            <p><strong>Aros reales lanzados:</strong> Total de aros lanzados por el generador durante la sesión.</p>
+            <p><strong>Aros válidos lanzados:</strong> Aros que alcanzaron una resolución (Aciertos + Fallos), excluyendo aros en
+                el aire cuando finalizó el tiempo de la sesión.</p>
 
-            <h4>Hits & Misses</h4>
-            <p><strong>Hits (Caught):</strong> Rings successfully intercepted and caught with the sword tip.
-                <strong>Misses:</strong> Rings that hit the ground without being intercepted.
+            <h4>Aciertos y Fallos</h4>
+            <p><strong>Aciertos (Capturados):</strong> Aros interceptados y ensartados con la punta de la espada.
+                <strong>Fallos:</strong> Aros que cayeron al suelo sin ser interceptados.
             </p>
 
-            <h4>Hit Rate (%)</h4>
-            <p>Accuracy percentage: (Hits / Valid Spawned Rings) * 100.</p>
+            <h4>Tasa de Acierto (%)</h4>
+            <p>Porcentaje de precisión: (Aciertos / Aros Válidos Lanzados) * 100.</p>
 
-            <h4>Catch Distance (Extension)</h4>
-            <p>Forward distance along the Z-axis between sword tip and head at the moment of capture (|Z_tip - Z_head|).
-                Measures full arm extension (~0.7–0.9 m) versus close to chest/guard (~0.2–0.4 m).</p>
+            <h4>Distancia de Captura (Extensión)</h4>
+            <p>Distancia frontal en el eje Z entre la punta de la espada y la cabeza en el momento de la captura (|Z_punta - Z_cabeza|).
+                Evalúa la extensión completa del brazo (~0.7–0.9 m) frente a capturas cercanas al pecho/guardia (~0.2–0.4 m).</p>
 
-            <h4>Catch Height</h4>
-            <p>World Y-axis height where the ring was intercepted. Evaluates whether the patient intercepts at the
-                parabolic peak or on descent.</p>
+            <h4>Altura de Captura</h4>
+            <p>Altura en el eje vertical Y en el espacio del mundo donde se interceptó el aro. Permite evaluar si el paciente
+                intercepta en el vértice parabólico o en fase descendente.</p>
 
-            <h4>Goal</h4>
-            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 15, High:
+            <h4>Objetivo</h4>
+            <p>Indica si se alcanzó el objetivo de puntuación establecido para la dificultad seleccionada (Fácil: 10, Media: 15, Alta:
                 25).</p>
 
-            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Training Minigame (Ghost Fight)
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Minijuego Training (Ghost Fight)
             </h3>
-            <h4>Total Parries</h4>
-            <p>Cumulative count of successful blade-on-blade defensive parries executed against the ghost's attacks.</p>
+            <h4>Paradas Totales</h4>
+            <p>Recuento acumulado de paradas defensivas espada con espada ejecutadas con éxito contra los ataques del fantasma.</p>
 
-            <h4>Hits Received</h4>
-            <p>Cumulative count of incoming ghost attacks that made contact with the player's body.</p>
+            <h4>Golpes Recibidos</h4>
+            <p>Recuento acumulado de ataques del fantasma que impactaron en el cuerpo del jugador.</p>
 
-            <h4>Defense Ratio (%)</h4>
-            <p>Overall defensive success rate: [Total Parries / (Total Parries + Hits Received)] * 100. Evaluates
-                defensive efficiency in neutralizing incoming attacks.</p>
+            <h4>Ratio de Defensa (%)</h4>
+            <p>Tasa global de éxito defensivo: [Paradas Totales / (Paradas Totales + Golpes Recibidos)] * 100. Evalúa
+                la eficacia defensiva para neutralizar ataques entrantes.</p>
 
-            <h4>Trunk Dodge Distance (m)</h4>
-            <p>Continuous displacement signal (at 30 Hz) capturing backward retraction of the head/trunk relative to the
-                baseline guard stance. Reflects dynamic core stability and postural evasion.</p>
+            <h4>Distancia de Esquive de Tronco (m)</h4>
+            <p>Señal de desplazamiento continuo (a 30 Hz) que registra la retracción posterior de la cabeza/tronco respecto a la
+                postura base en guardia. Refleja la estabilidad dinámica del core y la evasión postural.</p>
 
-            <h4>Peak Trunk Dodge (m)</h4>
-            <p>Maximum backward retraction amplitude reached by the trunk during the session.</p>
+            <h4>Pico Máximo de Esquive de Tronco (m)</h4>
+            <p>Amplitud máxima de retracción posterior alcanzada por el tronco durante la sesión.</p>
 
-            <h4>Dodge & Defense Temporal Timeline</h4>
-            <p>Kinematic graph showing continuous trunk dodge displacement over time, highlighting successful parry
-                clashes (green markers) and received body hits (red markers).</p>
+            <h4>Línea Temporal de Esquive y Defensa</h4>
+            <p>Gráfico cinemático que muestra el desplazamiento continuo de esquive a lo largo del tiempo, destacando las paradas con choque
+                (marcadores verdes) y los golpes recibidos en el cuerpo (marcadores rojos).</p>
         </div>
     </div>
 
     <div id="rotationModal" class="modal">
         <div class="modal-content" style="max-width: 650px;">
             <span class="close-modal" onclick="UI.closeRotModal()">&times;</span>
-            <h2>Angular Kinematics: Roll, Yaw & Pitch</h2>
+            <h2>Cinemática Angular: Roll, Yaw y Pitch</h2>
 
             <p style="margin-bottom: 1.2rem; color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">
-                The polar chart visualizes the <strong>rotational frequency distribution</strong> (frames spent at each
-                angular orientation from -180° to +180°) corresponding to the active view plane:
+                El gráfico polar visualiza la <strong>distribución de frecuencias rotacionales</strong> (fotogramas transcurridos en cada
+                orientación angular de -180° a +180°) correspondiente al plano de vista activo:
             </p>
 
             <div
                 style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
                 <h4
                     style="margin-top: 0; color: var(--accent-color); font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
-                    <i class="fas fa-redo"></i> Z-Axis — Roll (XY Plane)
+                    <i class="fas fa-redo"></i> Eje Z — Roll / Alabeo (Plano XY)
                 </h4>
-                <p style="margin-bottom: 0.4rem;"><strong>Biomechanical Motion:</strong> Rotation around the
-                    longitudinal (front-to-back) axis.</p>
+                <p style="margin-bottom: 0.4rem;"><strong>Movimiento biomecánico:</strong> Rotación alrededor del eje
+                    longitudinal (anteroposterior).</p>
                 <ul style="margin-bottom: 0;">
-                    <li><strong>Head:</strong> Lateral neck tilt towards the left or right shoulder.</li>
-                    <li><strong>Hand / Sword:</strong> Forearm pronation and supination (twisting the wrist to rotate
-                        the blade edge).</li>
+                    <li><strong>Cabeza:</strong> Inclinación lateral del cuello hacia el hombro izquierdo o derecho.</li>
+                    <li><strong>Mano / Espada:</strong> Pronación y supinación del antebrazo (rotación de muñeca para orientar
+                        el filo de la hoja).</li>
                 </ul>
             </div>
 
@@ -357,14 +356,14 @@
                 style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
                 <h4
                     style="margin-top: 0; color: var(--primary-color); font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
-                    <i class="fas fa-arrows-alt-h"></i> Y-Axis — Yaw (XZ Plane)
+                    <i class="fas fa-arrows-alt-h"></i> Eje Y — Yaw / Guiñada (Plano XZ)
                 </h4>
-                <p style="margin-bottom: 0.4rem;"><strong>Biomechanical Motion:</strong> Axial rotation around the
-                    vertical (up-and-down) axis.</p>
+                <p style="margin-bottom: 0.4rem;"><strong>Movimiento biomecánico:</strong> Rotación axial alrededor del eje
+                    vertical (cráneo-caudal).</p>
                 <ul style="margin-bottom: 0;">
-                    <li><strong>Head:</strong> Turning the head horizontally to look left or right.</li>
-                    <li><strong>Hand / Sword:</strong> Horizontal sweeping of the sword blade via radial and ulnar wrist
-                        deviation.</li>
+                    <li><strong>Cabeza:</strong> Giro horizontal de la cabeza para mirar a la izquierda o derecha.</li>
+                    <li><strong>Mano / Espada:</strong> Barrido horizontal de la hoja mediante desviación radial y cubital de
+                        la muñeca.</li>
                 </ul>
             </div>
 
@@ -372,14 +371,14 @@
                 style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 1rem;">
                 <h4
                     style="margin-top: 0; color: var(--secondary-color); font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
-                    <i class="fas fa-arrows-alt-v"></i> X-Axis — Pitch (YZ Plane)
+                    <i class="fas fa-arrows-alt-v"></i> Eje X — Pitch / Cabeceo (Plano YZ)
                 </h4>
-                <p style="margin-bottom: 0.4rem;"><strong>Biomechanical Motion:</strong> Tilt around the transverse
-                    (lateral side-to-side) axis.</p>
+                <p style="margin-bottom: 0.4rem;"><strong>Movimiento biomecánico:</strong> Inclinación alrededor del eje
+                    transversal (mediolateral).</p>
                 <ul style="margin-bottom: 0;">
-                    <li><strong>Head:</strong> Neck flexion and extension (looking upwards or downwards).</li>
-                    <li><strong>Hand / Sword:</strong> Wrist flexion and extension to point the sword tip up or down.
-                    </li>
+                    <li><strong>Cabeza:</strong> Flexión y extensión del cuello (mirar hacia arriba o hacia abajo).</li>
+                    <li><strong>Mano / Espada:</strong> Flexión y extensión de muñeca para orientar la punta de la espada hacia arriba
+                        o hacia abajo.</li>
                 </ul>
             </div>
         </div>
